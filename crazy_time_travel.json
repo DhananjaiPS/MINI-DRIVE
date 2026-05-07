@@ -1,0 +1,47 @@
+[
+    {
+        "id": 101,
+        "timeline": "Prime",
+        "event_name": "Dinosaur Extinction Prevented",
+        "paradox_probability": 0.99,
+        "causality_breach": true,
+        "responsible_agent": "Dr. Emmett Brown",
+        "year_affected": -65000000
+    },
+    {
+        "id": 102,
+        "timeline": "Branch-A",
+        "event_name": "Apple Doesn't Fall on Newton",
+        "paradox_probability": 0.45,
+        "causality_breach": false,
+        "responsible_agent": "Marty McFly",
+        "year_affected": 1666
+    },
+    {
+        "id": 103,
+        "timeline": "Branch-B",
+        "event_name": "AI Takes Over Microsoft",
+        "paradox_probability": 0.88,
+        "causality_breach": true,
+        "responsible_agent": "T-800",
+        "year_affected": 1997
+    },
+    {
+        "id": 104,
+        "timeline": "Prime",
+        "event_name": "Pyramids Built by Aliens",
+        "paradox_probability": 0.12,
+        "causality_breach": false,
+        "responsible_agent": "Ra",
+        "year_affected": -2560
+    },
+    {
+        "id": 105,
+        "timeline": "Branch-C",
+        "event_name": "Dogecoin becomes Global Currency",
+        "paradox_probability": 1.00,
+        "causality_breach": true,
+        "responsible_agent": "Elon Musk Clone #4",
+        "year_affected": 2042
+    }
+]

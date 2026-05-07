@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+psycopg2-binary
+sqlalchemy
+pandas
+pyarrow
+db-dtypes
+google-cloud-storage
+google-cloud-bigquery
+python-multipart
+python-dotenv

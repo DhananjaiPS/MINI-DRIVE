@@ -1,0 +1,16 @@
+# Secrets and Config
+.env
+key.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+temp_uploads/
+
+# User specified ignored files
+TECHNICAL_DEEP_DIVE.md
+
+# OS generated files
+.DS_Store
+.vscode/

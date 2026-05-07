@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Drive Analytics Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-cloud"></i>
+                <span>MiniDrive</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-target="upload">
+                    <i class="fa-solid fa-file-arrow-up"></i>
+                    <span>Upload File</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h2>Overview</h2>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="Admin">
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="view-section active">
+                    <div class="metrics-grid">
+                        <div class="metric-card glass">
+                            <div class="metric-icon"><i class="fa-solid fa-database"></i></div>
+                            <div class="metric-info">
+                                <h3>Total Data Rows</h3>
+                                <p id="total-rows">Loading...</p>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="metric-icon"><i class="fa-solid fa-file"></i></div>
+                            <div class="metric-info">
+                                <h3>Total Files Uploaded</h3>
+                                <p id="total-files">Loading...</p>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="metric-icon"><i class="fa-solid fa-hard-drive"></i></div>
+                            <div class="metric-info">
+                                <h3>Storage Used</h3>
+                                <p id="total-storage">Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="data-tables">
+                        <div class="glass data-card">
+                            <h3><i class="fa-solid fa-list"></i> Recent BigQuery Data</h3>
+                            <div class="table-container">
+                                <table id="bq-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Waiting for data...</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="glass data-card">
+                            <h3><i class="fa-solid fa-folder-open"></i> Uploaded Files (GCS)</h3>
+                            <div class="table-container">
+                                <table id="files-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Filename</th>
+                                            <th>Size (Bytes)</th>
+                                            <th>Uploaded At</th>
+                                            <th>GCS Link</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Upload Section -->
+                <section id="upload" class="view-section">
+                    <div class="upload-container glass">
+                        <div class="upload-header">
+                            <h2>Upload Data File</h2>
+                            <p>Upload CSV or JSON files for ingestion into BigQuery.</p>
+                        </div>
+                        
+                        <div class="drop-zone" id="drop-zone">
+                            <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                            <h3>Drag & Drop your file here</h3>
+                            <p>or</p>
+                            <label class="btn-primary">
+                                Browse Files
+                                <input type="file" id="file-input" accept=".csv,.json" hidden>
+                            </label>
+                            <p class="file-name" id="selected-file-name"></p>
+                        </div>
+
+                        <button id="upload-btn" class="btn-upload" disabled>
+                            <i class="fa-solid fa-upload"></i> Upload to Cloud
+                        </button>
+                        
+                        <div id="upload-status" class="status-message"></div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
