@@ -1,53 +1,65 @@
 # 🚀 Cloud-Based File Analytics System
 
-A production-ready backend project built with **FastAPI, PostgreSQL, Google Cloud Storage (GCS), BigQuery, and Docker**.
+A production-ready full-stack application built with **FastAPI, PostgreSQL, Google Cloud Storage (GCS), BigQuery, and Docker**. This project features a modern, glassmorphism UI for seamless file uploads and multidimensional data analytics.
 
 ## 🏗️ Architecture
 
-- **FastAPI**: RESTful API for file management and analytics.
-- **PostgreSQL**: Metadata storage (filename, size, GCS URL, upload time).
-- **GCS**: Scalable object storage for raw files.
-- **BigQuery**: Data warehouse for high-performance analytics.
-- **Docker**: Containerized environment for consistent deployment.
+- **Frontend Dashboard**: Vanilla JS, HTML, and CSS featuring dark-mode, glassmorphism, and micro-animations.
+- **FastAPI Backend**: Asynchronous RESTful API handling file streams and cloud integrations.
+- **PostgreSQL**: Stores metadata (filename, size, GCS URL, upload timestamp).
+- **Google Cloud Storage**: Securely stores the raw uploaded files.
+- **BigQuery**: High-performance data warehouse handling OLAP-style analytics. Uses `WRITE_TRUNCATE` and dynamic schema auto-detection for seamless multi-format CSV/JSON ingestion.
+- **Docker**: Fully containerized environment for consistent deployment.
 
-## ⚙️ Features
+## ⚙️ Key Features
 
-- ✅ **File Upload API**: Upload CSV/JSON files.
-- ✅ **GCS Integration**: Automatic upload to cloud storage.
-- ✅ **Metadata Management**: Stores file info in PostgreSQL.
-- ✅ **Data Processing**: Pushes file data to BigQuery for analysis.
-- ✅ **Analytics API**: Endpoint to fetch insights from BigQuery.
-- ✅ **Swagger Documentation**: Interactive API docs at `/docs`.
+- ✅ **Professional UI**: Drag-and-drop file upload zone and dynamic data tables for instant analytics.
+- ✅ **Dynamic BigQuery Ingestion**: Automatically creates datasets and updates table schemas based on the uploaded file (`autodetect=True`).
+- ✅ **Secure Downloads**: Generates 1-hour expiring **Signed URLs** for secure file downloads from private GCS buckets.
+- ✅ **Multidimensional Testing**: Includes a Python script (`generate_retail_data.py`) to generate realistic 1500+ row IoT/Smart Retail datasets for testing OLAP queries.
+- ✅ **Interactive Documentation**: Swagger API docs available at `/docs`.
 
 ## 🛠️ Setup & Installation
 
 ### 1. Prerequisites
 - Docker & Docker Compose
 - Google Cloud Service Account Key (`key.json`)
+- Python 3.9+ (optional, for running local scripts)
 
 ### 2. Configure Environment
-Create a `.env` file (see `.env` template) and fill in your GCP details:
+Create a `.env` file in the root directory and fill in your GCP details:
 ```bash
 GCP_PROJECT_ID=your-project-id
 GCS_BUCKET_NAME=your-bucket-name
 BQ_DATASET_ID=your_dataset_name
+BQ_TABLE_NAME=file_data
+DATABASE_URL=postgresql://user:password@db:5432/mydb
 ```
 
 ### 3. Add GCP Credentials
 Place your `key.json` (GCP Service Account key) in the root directory.
 
 ### 4. Run with Docker
+Start the entire stack with a single command:
 ```bash
 docker-compose up --build
 ```
+The Dashboard and API will be instantly available at `http://localhost:8000`.
 
-The API will be available at `http://localhost:8000`.
+## 🧪 Included Datasets
 
-## 🧪 API Endpoints
+To test the BigQuery analytics, we have included fun datasets and generators:
+- `generate_retail_data.py`: Run this script to generate `smart_retail_bigquery_dataset.csv` (1500 rows of multidimensional retail data).
+- `crazy_space_data.csv`: Sci-fi spaceship telemetry data.
+- `crazy_time_travel.json`: Time travel paradox analytics.
 
-- `POST /upload`: Upload a file (multipart/form-data).
-- `GET /files`: List all uploaded file metadata.
-- `GET /analytics`: Fetch data insights from BigQuery.
+## 🌐 API Endpoints
 
-## 🚀 Interview Pitch
-> "I built a distributed file analytics system where users upload data files. I designed REST APIs using FastAPI, stored metadata in PostgreSQL, used GCS for scalable storage, and processed data into BigQuery for analytics. I containerized the entire stack using Docker for easy deployment and scalability."
+- `GET /` : Renders the Analytics Dashboard UI.
+- `POST /api/upload`: Upload a file to GCS and ingest into BigQuery.
+- `GET /api/files`: List all uploaded file metadata from PostgreSQL.
+- `GET /api/files/{id}/download`: Securely redirects to a GCS Signed URL.
+- `GET /api/analytics`: Fetches real-time insights and sample rows from BigQuery.
+
+
+> *"I built a distributed, containerized file analytics system. The frontend streams data to a FastAPI backend, which pushes the raw file to a private Google Cloud Storage bucket and saves the state in PostgreSQL. A background ETL process then ingests the data into BigQuery with dynamic schema detection. I also implemented Signed URLs to ensure secure, expiring access to the cloud storage resources."*
